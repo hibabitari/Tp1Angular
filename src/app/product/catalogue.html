@@ -1,0 +1,25 @@
+<div class="catalogue">
+  <header class="catalogue-header">
+    <div>
+      <h1>🛍️ Notre Catalogue</h1>
+      <p class="subtitle">Découvre nos meilleurs produits tech</p>
+    </div>
+
+   
+  </header>
+
+  @if (panier.getNombreArticles() > 0) {
+    <div class="panier-info">
+      {{ panier.getNombreArticles() }} article(s) dans ton panier !
+    </div>
+  }
+
+  <div class="grid">
+    @for (product of produits; track product.id) {
+      <app-product-card
+        [product]="product"
+        (productAdded)="onProductAdded($event)"
+      />
+    }
+  </div>
+</div>
